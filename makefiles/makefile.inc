@@ -48,25 +48,25 @@ OBJS    = $(OBJSC) $(OBJSCPP)
 # Rules to make dependencies. seems a little better
 # see the following: https://wiki.c2.com/?MakeDepend
 #
-DEPFILE = .depends
-DEPTOKEN = '\# MAKEDEPENDS'
-DEPFLAGS = -Y -f $(DEPFILE) -s $(DEPTOKEN) -p $(OUTDIR)/
-OBJS_O = $(foreach obj, $(OBJS), $(OUTDIR)/$(obj) )
+#DEPFILE = .depends
+#DEPTOKEN = '\# MAKEDEPENDS'
+#DEPFLAGS = -Y -f $(DEPFILE) -s $(DEPTOKEN) -p $(OUTDIR)/
+#OBJS_O = $(foreach obj, $(OBJS), $(OUTDIR)/$(obj) )
 
-%.d: %.c
-	$(CC) $(CFLAGS) -M $< > $@
-%.d: %.cpp
-	$(CCP) $(CFLAGS) -M $< > $@
+#%.d: %.c
+#	$(CC) $(CFLAGS) -M $< > $@
+#%.d: %.cpp
+#	$(CCP) $(CFLAGS) -M $< > $@
 
-DEPENDS   = ${OBJS:.o=.d} 
+#DEPENDS   = ${OBJS:.o=.d} 
 
-depend: 
-	rm -f $(DEPFILE)
-	make  $(DEPFILE)
+#depend: 
+#	rm -f $(DEPFILE)
+#	make  $(DEPFILE)
 
-$(DEPFILE):
-	@echo $(DEPTOKEN) > $(DEPFILE)
-	makedepend $(DEPFLAGS) -- $(CFLAGS) -- $(SRCS) >&/dev/null
+#$(DEPFILE):
+#	@echo $(DEPTOKEN) > $(DEPFILE)
+#	makedepend $(DEPFLAGS) -- $(CFLAGS) -- $(SRCS) >&/dev/null
 
 $(LIBRARY): $(OBJS)
 	$(AR) $(ARFLAGS) $(LIBRARY) $(OBJS)

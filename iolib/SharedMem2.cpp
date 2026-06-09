@@ -1100,7 +1100,7 @@ double SharedMem2::GetData(void)
  * Unit Tested by: CBL
  *
  ********************************************************************/
-bool SharedMem2::PutData(const void *UserData)
+bool SharedMem2::PutData(const void *UserData, double dVal)
 {
     SET_DEBUG_STACK;
     CLogger *pLogger = CLogger::GetThis();
@@ -1129,6 +1129,7 @@ bool SharedMem2::PutData(const void *UserData)
 	{
 	    if (fNumberUserBytes>0)
 	    {
+		fHeader->DoubleData = dVal;
 		memcpy( fUserSM_Segment, UserData, fNumberUserBytes);
 		fHeader->LAM = true;
 	    }

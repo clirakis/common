@@ -95,7 +95,7 @@ public:
      * This takes in a pointer to the user data stream and copies it
      * to the shared memory segment. 
      */
-    bool PutData(const void *UserData = 0);
+    bool PutData(const void *UserData = 0, double dval=0.0);
     /**
      * Get a copy of the pointer to the user SM segment. 
      * The user is responsible for locks!
