@@ -231,7 +231,8 @@ bool NetIO::Server(const short Port)
 
     // Bind to our local address. so that the client can
     // send to us. 
-    rv = bind(fSocketFD, (struct sockaddr *) &server, 
+    // 07-Dec-26 put in :: to resolve to Posix.
+    rv = ::bind(fSocketFD, (struct sockaddr *) &server, 
 	      sizeof(struct sockaddr_in));
     if( rv == -1)
     {
