@@ -558,7 +558,7 @@ void Buffered::ClearBusy(void)
 const char *Buffered::StatusBuf(void) const
 {
     static char StatusB[256];
-    sprintf(StatusB, " Fill index: %d Drain: %d ",
+    snprintf(StatusB, sizeof(StatusB), " Fill index: %d Drain: %d ",
 	    fFillIndex, Remaining());
     return StatusB;
 }
@@ -601,9 +601,8 @@ void Buffered::UpdateNow(void)
 #ifdef __APPLE__
     struct timeval tv;
     struct timezone tz;
-    struct tm *tm;
     gettimeofday (&tv, &tz);
-    tm = gmtime(&tv.tv_sec);
+    // struct tm *tm = gmtime(&tv.tv_sec);
     fnow.tv_sec  = tv.tv_sec;
     fnow.tv_nsec = tv.tv_usec * 1000; 
 #else

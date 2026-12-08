@@ -77,7 +77,7 @@ FileName::FileName(const char *snsr, const char *Suffix,
         {
             suffix = strdup(Suffix);
         }
-	sprintf(msg, "Logfile name set to: %s with suffix: %s",
+	snprintf(msg,sizeof(msg), "Logfile name set to: %s with suffix: %s",
 		Path, suffix);
 	LogData(msg);
     }
@@ -212,7 +212,7 @@ const char *FileName::GetName()
     memset(Filespec, 0, FILELEN);
 
     // Fill the array temp with the current year. 
-    sprintf(temp, "%4d", tmnow.tm_year+1900);
+    snprintf(temp, sizeof(temp), "%4d", tmnow.tm_year+1900);
 
     // If a path has been specified, add it first to the 
     // filespec. Otherwise, the filespec remains filled
@@ -245,9 +245,9 @@ const char *FileName::GetName()
     // month and day qualifiers. 
     if ((strlen(Filespec)+5) < FILELEN)
     {
-        sprintf(temp, "%3.3d", tmnow.tm_yday+1);
+        snprintf(temp, sizeof(temp), "%3.3d", tmnow.tm_yday+1);
         strcat(Filespec, temp);
-        sprintf(temp,"_%2.2d", revision);
+        snprintf(temp, sizeof(temp), "_%2.2d", revision);
         strcat(Filespec, temp);
         revision++;
     }
@@ -304,7 +304,7 @@ const char *FileName::GetUniqueName()
         SET_DEBUG_STACK;
 	if (fDebug>=1)
 	{
-	    sprintf(msg, "module filename: %s", Filespec);
+	    snprintf(msg, sizeof(msg), "module filename: %s", Filespec);
 	    LogData(msg);
 	}
 

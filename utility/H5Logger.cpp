@@ -1511,7 +1511,7 @@ const char *H5Logger::HeaderInfo(HeaderIndex idx)
 {
     const char *rc = NULL;
     SET_DEBUG_STACK;
-    if (idx<kCOLS)
+    if (((int)idx)<kCOLS)
     {
 	rc = fHeader[idx];
     }

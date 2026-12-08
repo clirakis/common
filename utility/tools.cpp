@@ -118,7 +118,7 @@ double HeadingToAngle(double Heading)
  *
  *******************************************************************
  */
-char *str_lat(double latitude, char *instr)
+char *str_lat(double latitude, char *instr, size_t N)
 {
 
     if (instr != NULL)
@@ -128,12 +128,12 @@ char *str_lat(double latitude, char *instr)
 	double fracs   = 10000.0 * modf(minutes, &minutes);
 	if (latitude < 0.0)
 	{
-	    sprintf(instr, "S  %2.2d %2.2d.%4.4d",
+	    snprintf(instr, N, "S  %2.2d %2.2d.%4.4d",
 		    (int)degrees, (int)minutes, (int)fracs);
 	}
 	else
 	{
-	    sprintf(instr, "N  %2.2d %2.2d.%4.4d",
+	    snprintf(instr, N, "N  %2.2d %2.2d.%4.4d",
 		    (int)degrees, (int)minutes, (int)fracs);
 	}
     }
@@ -162,7 +162,7 @@ char *str_lat(double latitude, char *instr)
  *
  *******************************************************************
  */
-char *str_lon(double longitude, char *instr)
+char *str_lon(double longitude, char *instr, size_t N)
 {
     if (instr != NULL)
     {
@@ -171,12 +171,12 @@ char *str_lon(double longitude, char *instr)
 	double fracs   = 10000.0 * modf(minutes, &minutes);
 	if (longitude < 0.0)
 	{
-	    sprintf(instr, "W %3.3d %2.2d.%4.4d",
+	    snprintf(instr,N, "W %3.3d %2.2d.%4.4d",
 		    (int)degrees, (int)minutes, (int)fracs);
 	}
 	else
 	{
-	    sprintf(instr, "E %3.3d %2.2d.%4.4d",
+	    snprintf(instr,N, "E %3.3d %2.2d.%4.4d",
 		    (int)degrees, (int)minutes, (int)fracs);
 	}
     }

@@ -506,12 +506,12 @@ void NavPointList::Add(double Lon, double Lat, double Z,
 
     if ((fType == NavPoint::kWAYPOINT) && (title==NULL))
     {
-	sprintf(name, "WPT-%2.2d", fNavPointCount);
+	snprintf(name,sizeof(name), "WPT-%2.2d", fNavPointCount);
 	p = name;
     }
     else if ((fType == NavPoint::kEVENT) && (title==NULL))
     {
-	sprintf(name, "EVT-%2.2d", fNavPointCount);
+	snprintf(name,sizeof(name), "EVT-%2.2d", fNavPointCount);
 	p = name;
     }
     else

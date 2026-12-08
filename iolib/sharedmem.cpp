@@ -156,7 +156,7 @@ SharedMem::SharedMem( char Letter, size_t UserSize, const char *PrefixDir) : COb
      * Before we start, make sure the directory PrefixDir exists. 
      * if not, create it. 
      */
-    sprintf( Dirpath, "%s/%s", TopDir, PrefixDir);
+    snprintf( Dirpath, sizeof(Dirpath), "%s/%s", TopDir, PrefixDir);
     if (stat (Dirpath, &filestatus) < 0)
     {
         if ((fDebug>1) && pLogger)
@@ -184,7 +184,7 @@ SharedMem::SharedMem( char Letter, size_t UserSize, const char *PrefixDir) : COb
     if ( key < 0)
     {
 	SetError( NO_KEY_OR_DIRECTORY, __LINE__);
-	sprintf(msg,"Failed to create key: %d",key);
+	snprintf(msg, sizeof(msg), "Failed to create key: %d",key);
 	pLogger->LogError(__FILE__, __LINE__,'W',msg);
 
         SET_DEBUG_STACK;
@@ -375,7 +375,7 @@ SharedMem::SharedMem( char Letter, const char *PrefixDir)
     ClearError(__LINE__);
 
     fUserSM_Segment = NULL;
-    sprintf( Dirpath, "%s/%s", TopDir, PrefixDir);
+    snprintf( Dirpath, sizeof(Dirpath), "%s/%s", TopDir, PrefixDir);
 
     key = ftok( Dirpath, Letter);
     ClearError(__LINE__);
@@ -390,7 +390,7 @@ SharedMem::SharedMem( char Letter, const char *PrefixDir)
 	SetError( NO_CONNECT, __LINE__);
 	if(pLogger)
 	{
-	    sprintf(msg, "Failed to connect to shared memory. %s", 
+	    snprintf(msg,  sizeof(msg), "Failed to connect to shared memory. %s", 
 		    Dirpath );
 	    pLogger->LogError(__FILE__, __LINE__, 'W', msg); 
 	}
@@ -434,7 +434,7 @@ SharedMem::SharedMem( char Letter, const char *PrefixDir)
 	SetError( NO_SEMAPHORE, __LINE__);
 	if(pLogger)
 	{
-	    sprintf(msg, "Failed to attach to semaphore. %s",
+	    snprintf(msg, sizeof(msg), "Failed to attach to semaphore. %s",
 		    Dirpath );
 	    pLogger->LogError(__FILE__, __LINE__, 'W',	msg);
 	}

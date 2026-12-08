@@ -147,9 +147,9 @@ struct timespec PreciseTime::Now()
 #ifdef __APPLE__
     struct timeval tv;
     struct timezone tz;
-    struct tm *tm;
+    //struct tm *tm;
     gettimeofday (&tv, &tz);
-    tm = gmtime(&tv.tv_sec);
+    //tm = gmtime(&tv.tv_sec);
     now.tv_sec  = tv.tv_sec;
     now.tv_nsec = tv.tv_usec * 1000; 
 #else

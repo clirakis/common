@@ -86,9 +86,8 @@ DataTimeStamp::DataTimeStamp(DataTimeStamp &in)
 #ifdef __APPLE__
     struct timeval tv;
     struct timezone tz;
-    struct tm *tm;
     gettimeofday (&tv, &tz);
-    tm = gmtime(&tv.tv_sec);
+    //struct tm *tm = gmtime(&tv.tv_sec);
     fLast.tv_sec  = tv.tv_sec;
     fLast.tv_nsec = tv.tv_usec * 1000; 
 #else
@@ -179,9 +178,8 @@ bool DataTimeStamp::AsComparedToNow(void) const
 #ifdef __APPLE__
     struct timeval tv;
     struct timezone tz;
-    struct tm *tm;
     gettimeofday (&tv, &tz);
-    tm = gmtime(&tv.tv_sec);
+    //struct tm *tm = gmtime(&tv.tv_sec);
     now.tv_sec  = tv.tv_sec;
     now.tv_nsec = tv.tv_usec * 1000; 
 #else
@@ -219,9 +217,8 @@ void DataTimeStamp::Stamp(void)
 #ifdef __APPLE__
     struct timeval tv;
     struct timezone tz;
-    struct tm *tm;
     gettimeofday (&tv, &tz);
-    tm = gmtime(&tv.tv_sec);
+    // struct tm *tm = gmtime(&tv.tv_sec);
     fLast.tv_sec  = tv.tv_sec;
     fLast.tv_nsec = tv.tv_usec * 1000; 
 #else
@@ -260,9 +257,8 @@ double DataTimeStamp::DT(void) const
 #ifdef __APPLE__
     struct timeval tv;
     struct timezone tz;
-    struct tm *tm;
     gettimeofday (&tv, &tz);
-    tm = gmtime(&tv.tv_sec);
+    // struct tm *tm = gmtime(&tv.tv_sec);
     now.tv_sec  = tv.tv_sec;
     now.tv_nsec = tv.tv_usec * 1000; 
 #else

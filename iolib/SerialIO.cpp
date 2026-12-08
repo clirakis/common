@@ -811,7 +811,7 @@ const char* SerialIO::GetErrorString(void)
 	str = (char *)"Code not identified!";
 	break;
     }
-    sprintf(ErrorString, "SerialIO Error Line %d, SerialPort: %s errno %d, %s %s",
+    snprintf(ErrorString, sizeof(ErrorString), "SerialIO Error Line %d, SerialPort: %s errno %d, %s %s",
 	    ErrorLine(), fPortName, errno, strerror(errno), str);
     SET_DEBUG_STACK;
     return ErrorString;

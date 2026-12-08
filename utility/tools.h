@@ -59,10 +59,10 @@
     void rtodm( double radians, int *degrees, double *minutes);
 
     /** Give us a string latitude. User provides an input string. */
-    char *str_lat(double lat, char *instr);
+    char *str_lat(double lat, char *instr, size_t N);
 
     /** Give us a string longitude */
-    char *str_lon(double lon, char *instr);
+    char *str_lon(double lon, char *instr, size_t N);
 
     /*! Convert compass heading to conventional theta. */
     double HeadingToAngle(double Heading);

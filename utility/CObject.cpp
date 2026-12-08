@@ -353,7 +353,7 @@ double CObject::GetVersion(void)
     char msg[32];
     double version;
     /* startup a message log. String messages go here. */
-    sprintf(msg, "%d.%d", fVersionHigh, fVersionLow);
+    snprintf(msg, sizeof(msg),  "%d.%d", fVersionHigh, fVersionLow);
     version = atof( msg);
     return version;
 }

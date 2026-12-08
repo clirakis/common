@@ -28,6 +28,7 @@
  * Change Descriptions :
  * 19-Feb-24 Changed permissions from 644 to ? If i do this it may present 
  *           a security leak. 
+ * 07-Dec-26 Issue with MAC portablity. 
  *
  * Classification : Unclassified
  *
@@ -75,6 +76,46 @@ using namespace std;
 static const int kPERM    = 0644;
 static const size_t kSHM_Size = 4096; // Size of shared memory at initial 
 
+#ifdef __APPLE__
+
+#include <semaphore.h>
+#include <time.h>
+#include <errno.h>
+
+static int portable_sem_timedwait(
+    sem_t *sem, const struct timespec *deadline)
+{
+    struct timespec now;
+    struct timespec delay = {0, 1000000L}; // 1 ms
+
+    while (true)
+    {
+        if (sem_trywait(sem) == 0)
+            return 0;
+
+        if (errno != EAGAIN)
+            return -1;
+
+        if (clock_gettime(CLOCK_REALTIME, &now) != 0)
+            return -1;
+
+        if ((now.tv_sec > deadline->tv_sec) ||
+            (now.tv_sec == deadline->tv_sec &&
+             now.tv_nsec >= deadline->tv_nsec))
+        {
+            errno = ETIMEDOUT;
+            return -1;
+        }
+
+        nanosleep(&delay, nullptr);
+    }
+}
+
+#else
+
+#define portable_sem_timedwait sem_timedwait
+
+#endif
 
 /********************************************************************
  *
@@ -385,7 +426,7 @@ bool SharedMem2::CreateSpace( void )
     
     // We have successfuly created the shared memory. 
     // Create the semaphore
-    sprintf(Working, "SEM_%s", fSM_Name);
+    snprintf(Working, sizeof(Working), "SEM_%s", fSM_Name);
     fSemaphoreHandle = sem_open(Working, O_CREAT, kPERM, 0);
     
     if (fSemaphoreHandle == SEM_FAILED) 
@@ -452,7 +493,7 @@ bool SharedMem2::AttachSpace( void )
     }
 
     /* Attach to existing Semaphore. */
-    sprintf(Working, "SEM_%s", fSM_Name);
+    snprintf(Working, sizeof(Working), "SEM_%s", fSM_Name);
     fSemaphoreHandle = sem_open( Working, 0);
 
     if ( fSemaphoreHandle == SEM_FAILED) 
@@ -567,15 +608,18 @@ void SharedMem2::CloseSpace(void)
 			  "SharedMem2 - Close Shared memory space.");
     }
 
-    sprintf(Working, "SEM_%s", fSM_Name);
+    snprintf(Working,sizeof(Working), "SEM_%s", fSM_Name);
     /* 
      * Don't do this unless there is a semaphore. 
      * Not sure this is what we want to do. 
      */
     if (fSemaphoreHandle)
     {
-	rc = sem_timedwait( fSemaphoreHandle, &SleepTime);
+	//rc = sem_timedwait( fSemaphoreHandle, &SleepTime);
+	// 07-Dec-26 MAC portability
+	rc = portable_sem_timedwait( fSemaphoreHandle, &SleepTime);
 	//rc = sem_wait( fSemaphoreHandle);
+
 	if (rc) 
 	{
 	    if (pLogger)
