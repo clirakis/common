@@ -49,7 +49,7 @@ using namespace std;
 FileName::FileName(const char *snsr, const char *Suffix, 
                    const struct timespec &update) : CObject()
 {
-    char *temp, msg[64];
+    char *temp;
     SET_DEBUG_STACK;
     ClearError(__LINE__);
     sensorName = NULL;
@@ -74,9 +74,6 @@ FileName::FileName(const char *snsr, const char *Suffix,
         {
             suffix = strdup(Suffix);
         }
-	snprintf(msg,sizeof(msg), "Logfile name set to: %s with suffix: %s",
-		Path, suffix);
-	LogData(msg);
     }
 
     Update = new PreciseTime(update);
