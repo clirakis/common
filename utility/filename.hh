@@ -19,7 +19,6 @@
  */
 #ifndef __FILENAME_h_
 #define __FILENAME_h_
-#  include <fstream>
 #  include "precisetime.hh" // To let us know when midnight occurs. 
 #  include "CObject.hh"
 
@@ -40,7 +39,7 @@ public:
      */ 
     FileName(const char *SensorName=NULL, 
 	     const char *Suffix=NULL,
-	     const struct timespec &update = Zero, ostream *output=NULL);
+	     const struct timespec &update = Zero);
     /// Destructor for filename class to make sure cleanup exists. 
     ~FileName();
 
@@ -62,10 +61,6 @@ public:
     /// Indicate that a new file should be created. 
     bool ChangeNames();
 
-    /// ASCII logging features. 
-    bool EnableLogging(const bool val=true);
-    /// Give me a string to log. 
-    bool LogData(const char *data);
     /// Get a new update time. 
     void NewUpdateTime();
 
@@ -77,7 +72,5 @@ public:
     int  revision;                // Revision number if used. 
     PreciseTime *TimeToChange;    // Time for new filename to be generated.
     PreciseTime *Update;          // Delta for update
-    bool LoggingEnabled;          // True if primitive logging is enabled.
-    ofstream *fOutput;
 };
 #endif

@@ -47,7 +47,7 @@ using namespace std;
  *******************************************************************
  */
 FileName::FileName(const char *snsr, const char *Suffix, 
-                   const struct timespec &update, ostream *o) : CObject()
+                   const struct timespec &update) : CObject()
 {
     char *temp, msg[64];
     SET_DEBUG_STACK;
@@ -58,12 +58,9 @@ FileName::FileName(const char *snsr, const char *Suffix,
     suffix     = NULL;
     revision   = 0;
     TimeToChange   = NULL;
-    LoggingEnabled = false;
-    fOutput        = NULL;
 
     // CObject initializations
     SetName("FileName");
-    SetOutput( o);
 
     if (snsr != NULL)
     {
@@ -81,6 +78,7 @@ FileName::FileName(const char *snsr, const char *Suffix,
 		Path, suffix);
 	LogData(msg);
     }
+
     Update = new PreciseTime(update);
     if (update.tv_sec > 0)
     {
@@ -110,11 +108,6 @@ FileName::~FileName()
 {
     SET_DEBUG_STACK;
 
-    if (fOutput != NULL)
-    {
-	fOutput->close();
-	delete fOutput;
-    }
     if (sensorName != NULL)
     {
         delete sensorName;
@@ -353,105 +346,3 @@ void FileName::NewUpdateTime()
     (*TimeToChange) += (*Update);
 }
 
-/**
-******************************************************************
-*
-* Function Name : LogData
-*
-* Description : A very generic/vanilla way of logging ASCII data.
-* this also takes into account the request for logging name changes.
-*
-* Inputs : character data to be output to file. 
-*
-* Returns : true on success, false on failure. 
-*
-* Error Conditions : Fails with a -2 if the file can not be opened.
-*
-*******************************************************************
-*/
-bool FileName::LogData(const char *data)
-{
-    SET_DEBUG_STACK;
-    char Fname[FILELEN];
-    ClearError(__LINE__);
-
-    if (fOutput != NULL)
-    {
-        // First check to see if we need to change names. 
-        if (ChangeNames())
-        {
-            fOutput->flush();
-            fOutput->close();
-            memcpy(Fname, GetUniqueName(), FILELEN);
-            NewUpdateTime();
-            SET_DEBUG_STACK;
-
-            fOutput->open(Fname,ios_base::out);
-            if (fOutput->fail())
-            {
-                SetError(-2, __LINE__);
-                delete fOutput;
-                fOutput = NULL;
-                return false;
-            }
-        }
-
-        (*fOutput) << data << flush;
-        return true;
-    }
-    return false;
-}
-/**
-******************************************************************
-*
-* Function Name : EnableLogging
-*
-* Description : Part of the vanilla ASCII logging routines. 
-* When set to false and the file is open, it will flush, close the file
-* and set logging enabled flag to false; When true, it will get a name 
-* for the file, open it and set the logging enabled flag to true. 
-*
-* Inputs : True - Enable, false - Disable. 
-*
-* Returns : true on success, false on failure. 
-*
-* Error Conditions : False on failure with an error code of -2
-* indicates that the file specified could not be opened. 
-*
-*******************************************************************
-*/
-bool FileName::EnableLogging(const bool val) 
-{
-    SET_DEBUG_STACK;
-    char Fname[FILELEN];
-    ClearError(__LINE__);
-
-    if ((fOutput != NULL) && !val)
-    {
-        // Disable logging, close out current system.
-        fOutput->flush();
-        fOutput->close();
-        delete fOutput;
-        fOutput = NULL;
-    }
-    else
-    {
-        // Logging is not currently enabled
-        // Open the output logfile in text mode, without append. 
-
-        memcpy(Fname, GetName(), FILELEN);
-
-        SET_DEBUG_STACK;
-
-        fOutput = new ofstream(Fname, ios_base::out);
-        if (fOutput->fail())
-        {
-            SetError(-2, __LINE__);
-            LogData("Error opening output datastream");
-            return false;
-        }
-    }
-
-    LoggingEnabled=val;
-    return true;
-}
