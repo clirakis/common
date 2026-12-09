@@ -200,7 +200,7 @@ H5Logger::~H5Logger ()
     fpFile = 0;
     
     delete fVariableNames;
-    delete fVariables;
+    delete[] fVariables;
 }
 
 /**
@@ -614,7 +614,7 @@ bool H5Logger::CreateUserDataSet(void)
 	 * the actual dataset datatype.
 	 *
 	 */
-	int fill_val = 0;
+	double fill_val = 0.0;
 	cparms.setFillValue( PredType::NATIVE_DOUBLE, &fill_val);
 
 	/* 
